@@ -1,0 +1,54 @@
+{
+  "couple": {
+    "bride": {
+      "name": "Priyanshi",
+      "father": "Sanjaykumar Kayasth",
+      "mother": "Pratimaben Kayasth"
+    },
+    "groom": {
+      "name": "Darshit",
+      "father": "Hemanbhai Kayasth",
+      "mother": "Pratixaben Kayasth"
+    }
+  },
+  "venue": {
+    "name": "Raman Mulji Hall, Ankleshwar",
+    "address": "JXPM+CPM, Bharuchi naka, Hansot Rd, Ankleshwar, Gujarat 393001",
+    "mapsUrl": "https://maps.app.goo.gl/5nPVocB9io3hmWrp9",
+    "qrCodeImage": "VenueLocation.jpeg"
+  },
+  "media": {
+    "couplePhoto": "Bride&Groom.jpeg",
+    "venueQrCode": "VenueLocation.jpeg"
+  },
+  "events": [
+    {
+      "date": "2027-01-25",
+      "displayDate": "25th January 2027",
+      "sessions": [
+        {
+          "timeOfDay": "Morning",
+          "name": "Haldi"
+        },
+        {
+          "timeOfDay": "Evening",
+          "name": "Sangeet"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-26",
+      "displayDate": "26th January 2027",
+      "sessions": [
+        {
+          "timeOfDay": "Morning",
+          "name": "Grahshanti"
+        },
+        {
+          "timeOfDay": "Evening",
+          "name": "Wedding"
+        }
+      ]
+    }
+  ]
+}

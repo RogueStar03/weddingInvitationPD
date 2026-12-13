@@ -1,0 +1,5 @@
+node_modules
+dist
+.DS_Store
+*.tsbuildinfo
+Video-60309.mp4
