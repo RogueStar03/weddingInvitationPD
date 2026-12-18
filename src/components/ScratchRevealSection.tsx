@@ -166,7 +166,7 @@ export const ScratchRevealSection: React.FC<ScratchRevealSectionProps> = ({
           <p className="text-xs uppercase tracking-[0.3em] text-[#966B20] font-semibold">
             {revealed ? 'Our Forever Begins' : 'Interactive Keepsake'}
           </p>
-          <h2 className="mt-2 font-[var(--font-display)] text-3xl sm:text-4xl font-bold text-[#7D1128]">
+          <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-bold text-[#7D1128]">
             {revealed ? 'Date Revealed!' : 'Scratch to Reveal'}
           </h2>
           <JharokhaDivider
@@ -203,7 +203,7 @@ export const ScratchRevealSection: React.FC<ScratchRevealSectionProps> = ({
             <span className="text-[10px] uppercase tracking-[0.24em] text-[#966B20] font-semibold">
               Save The Date
             </span>
-            <p className="mt-1 font-[var(--font-serif)] text-2xl font-bold text-[#7D1128] leading-tight">
+            <p className="mt-1 font-serif text-2xl font-bold text-[#7D1128] leading-tight">
               26th Jan 2027
             </p>
             <p className="text-xs font-medium text-[#0F4C5C] mt-0.5">
@@ -267,7 +267,7 @@ export const ScratchRevealSection: React.FC<ScratchRevealSectionProps> = ({
               animate={{ opacity: 1, y: 0 }}
               type="button"
               onClick={() => downloadSessionIcs(weddingDay.date, weddingSession)}
-              className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs sm:text-sm font-semibold bg-[#0F4C5C] text-[#FAF3E3] shadow-lg hover:bg-[#09323D] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs sm:text-sm font-semibold bg-[#7D1128] text-[#FAF3E3] hover:bg-[#610C1E] transition-colors cursor-pointer"
             >
               <CalendarHeart className="w-4 h-4 text-[#F3D37A]" />
               <span>Save the Date</span>

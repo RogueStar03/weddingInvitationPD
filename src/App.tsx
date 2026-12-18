@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
+import { Music, VolumeX } from 'lucide-react';
 import { RoyalCanvas } from './components/RoyalCanvas';
 import { RoyalEntrance } from './components/RoyalEntrance';
-import { RoyalNavbar } from './components/RoyalNavbar';
 import { HeroSection } from './components/HeroSection';
 import { FamilySection } from './components/FamilySection';
 import { ScratchRevealSection } from './components/ScratchRevealSection';
 import { CountdownSection } from './components/CountdownSection';
 import { EventsSection } from './components/EventsSection';
 import { VenueSection } from './components/VenueSection';
-import { RsvpWishesSection } from './components/RsvpWishesSection';
+import { FamilyMessageSection } from './components/FamilyMessageSection';
 import { FooterSection } from './components/FooterSection';
 import { royalAudio } from './utils/royalAudio';
 
@@ -54,12 +54,6 @@ export function App() {
         {/* Opening palace curtains & crimson/gold wax seal */}
         <RoyalEntrance isOpen={entranceOpen} onUnlock={handleUnlock} />
 
-        {/* Sticky top navigation & music orb */}
-        <RoyalNavbar
-          musicPlaying={musicPlaying}
-          onToggleMusic={handleToggleMusic}
-        />
-
         <main>
           <HeroSection />
           <FamilySection />
@@ -67,10 +61,31 @@ export function App() {
           <CountdownSection />
           <EventsSection />
           <VenueSection />
-          <RsvpWishesSection onCelebrate={() => setBurstKey((k) => k + 1)} />
+          <FamilyMessageSection />
         </main>
 
         <FooterSection onReplayEntrance={handleReplayEntrance} />
+
+        {/* Discreet Floating Music Control */}
+        {entranceOpen && (
+          <button
+            type="button"
+            onClick={handleToggleMusic}
+            aria-label={musicPlaying ? 'Mute music' : 'Play music'}
+            title={musicPlaying ? 'Mute music' : 'Play music'}
+            className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-10 h-10 rounded-full border flex items-center justify-center shadow-md transition-colors cursor-pointer ${
+              musicPlaying
+                ? 'bg-[#7D1128] text-[#FFF4D2] border-[#C8963E]'
+                : 'bg-[#FAF3E3]/95 text-[#7D1128] border-[#C8963E]/70 hover:bg-[#F3E6CC]'
+            }`}
+          >
+            {musicPlaying ? (
+              <Music className="w-4 h-4 text-[#F3D37A]" />
+            ) : (
+              <VolumeX className="w-4 h-4" />
+            )}
+          </button>
+        )}
       </div>
     </MotionConfig>
   );
