@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { Music, VolumeX } from 'lucide-react';
 import { RoyalCanvas } from './components/RoyalCanvas';
@@ -16,8 +16,38 @@ import { royalAudio } from './utils/royalAudio';
 export function App() {
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [burstKey, setBurstKey] = useState(0);
+  const autoStartedRef = useRef(false);
+
+  // Start background music on the guest's first tap/click/key press anywhere on the page
+  useEffect(() => {
+    const startOnFirstGesture = (e: Event) => {
+      if (autoStartedRef.current) return;
+      const target = e.target as HTMLElement | null;
+      // Let the floating toggle button handle its own click cleanly
+      if (target?.closest('[data-music-toggle="true"]')) {
+        autoStartedRef.current = true;
+        cleanup();
+        return;
+      }
+      autoStartedRef.current = true;
+      const started = royalAudio.start();
+      setMusicPlaying(started);
+      cleanup();
+    };
+
+    const cleanup = () => {
+      window.removeEventListener('pointerdown', startOnFirstGesture, true);
+      window.removeEventListener('keydown', startOnFirstGesture, true);
+    };
+
+    window.addEventListener('pointerdown', startOnFirstGesture, true);
+    window.addEventListener('keydown', startOnFirstGesture, true);
+
+    return cleanup;
+  }, []);
 
   const handleToggleMusic = () => {
+    autoStartedRef.current = true;
     const nowPlaying = royalAudio.toggle();
     setMusicPlaying(nowPlaying);
   };
@@ -34,9 +64,9 @@ export function App() {
           <FamilySection />
           <ScratchRevealSection onCelebrate={() => setBurstKey((k) => k + 1)} />
           <CountdownSection />
+          <VenueSection />
           <EventsSection />
           <FamilyMessageSection />
-          <VenueSection />
           <FamilyDetailsSection />
         </main>
 
@@ -45,6 +75,7 @@ export function App() {
         {/* Discreet Floating Music Control */}
         <button
           type="button"
+          data-music-toggle="true"
           onClick={handleToggleMusic}
           aria-label={musicPlaying ? 'સંગીત બંધ કરો' : 'સંગીત ચાલુ કરો'}
           title={musicPlaying ? 'સંગીત બંધ કરો' : 'સંગીત ચાલુ કરો'}
