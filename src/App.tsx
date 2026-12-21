@@ -18,26 +18,27 @@ export function App() {
   const [burstKey, setBurstKey] = useState(0);
   const autoStartedRef = useRef(false);
 
-  // Preload custom audio and start it on the guest's first valid tap/click/key gesture
+  // Preload custom audio, attempt autoplay on load, and retry on any guest interaction
   useEffect(() => {
     royalAudio.preload();
 
+    let attemptInFlight = false;
+    let lastPassiveAttempt = 0;
+
     const cleanup = () => {
-      window.removeEventListener('click', startOnFirstGesture, true);
-      window.removeEventListener('touchend', startOnFirstGesture, true);
-      window.removeEventListener('keydown', startOnFirstGesture, true);
+      window.removeEventListener('click', handleGesture, true);
+      window.removeEventListener('touchend', handleGesture, true);
+      window.removeEventListener('touchstart', handlePassiveGesture, true);
+      window.removeEventListener('scroll', handlePassiveGesture, true);
+      window.removeEventListener('wheel', handlePassiveGesture, true);
+      window.removeEventListener('keydown', handleGesture, true);
     };
 
-    const startOnFirstGesture = (e: Event) => {
-      if (autoStartedRef.current) return;
-      const target = e.target as HTMLElement | null;
-      // Let the floating toggle button handle its own click cleanly
-      if (target?.closest('[data-music-toggle="true"]')) {
-        autoStartedRef.current = true;
-        cleanup();
-        return;
-      }
+    const tryStart = () => {
+      if (autoStartedRef.current || attemptInFlight) return;
+      attemptInFlight = true;
       royalAudio.start((playing) => {
+        attemptInFlight = false;
         setMusicPlaying(playing);
         if (playing) {
           autoStartedRef.current = true;
@@ -46,9 +47,44 @@ export function App() {
       });
     };
 
-    window.addEventListener('click', startOnFirstGesture, true);
-    window.addEventListener('touchend', startOnFirstGesture, true);
-    window.addEventListener('keydown', startOnFirstGesture, true);
+    const handleGesture = (e: Event) => {
+      if (autoStartedRef.current) return;
+      const target = e.target as HTMLElement | null;
+      // Let the floating toggle button handle its own click cleanly
+      if (target?.closest('[data-music-toggle="true"]')) {
+        autoStartedRef.current = true;
+        cleanup();
+        return;
+      }
+      tryStart();
+    };
+
+    const handlePassiveGesture = () => {
+      if (autoStartedRef.current || attemptInFlight) return;
+      const now = Date.now();
+      if (now - lastPassiveAttempt < 400) return;
+      lastPassiveAttempt = now;
+      tryStart();
+    };
+
+    window.addEventListener('click', handleGesture, true);
+    window.addEventListener('touchend', handleGesture, true);
+    window.addEventListener('touchstart', handlePassiveGesture, {
+      capture: true,
+      passive: true,
+    });
+    window.addEventListener('scroll', handlePassiveGesture, {
+      capture: true,
+      passive: true,
+    });
+    window.addEventListener('wheel', handlePassiveGesture, {
+      capture: true,
+      passive: true,
+    });
+    window.addEventListener('keydown', handleGesture, true);
+
+    // Harmless initial autoplay attempt on load (falls back cleanly if blocked)
+    tryStart();
 
     return cleanup;
   }, []);
