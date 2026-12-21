@@ -51,7 +51,7 @@ const DialCard: React.FC<{ value: number; label: string }> = ({
           </motion.span>
         </AnimatePresence>
       </div>
-      <span className="mt-2 text-[11px] sm:text-xs uppercase tracking-[0.24em] text-[#6B4B3B] font-semibold">
+      <span className="mt-2 text-xs sm:text-sm text-[#6B4B3B] font-semibold">
         {label}
       </span>
     </div>
@@ -91,22 +91,18 @@ export const CountdownSection: React.FC = () => {
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.65 }}
         >
-          <p className="text-[11px] sm:text-xs uppercase tracking-[0.3em] text-[#966B20] font-semibold">
-            Counting Down To Shubh Vivah
-          </p>
-
-          <h2 className="mt-1.5 font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-[#7D1128]">
-            The Big Day is Almost Here
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-[#7D1128]">
+            શુભ ઘડી નજીક આવી રહી છે
           </h2>
 
-          <p className="mt-2 font-serif italic text-base sm:text-lg text-[#5C3A28]">
-            26th January 2027 • Evening • {weddingData.venue.name}
+          <p className="mt-2 font-serif text-base sm:text-lg text-[#5C3A28]">
+            26 જાન્યુઆરી 2027 • સાંજે • {weddingData.venue.nameGu}
           </p>
         </motion.div>
 
         {timeLeft.isPast ? (
           <div className="mt-8 inline-block rounded-full bg-[#FFFBF2] border border-[#C8963E] px-8 py-4 font-serif text-2xl text-[#7D1128]">
-            The Grand Celebration Has Begun!
+            શુભ લગ્નોત્સવનો પ્રારંભ થઈ ગયો છે!
           </div>
         ) : (
           <motion.div
@@ -116,10 +112,10 @@ export const CountdownSection: React.FC = () => {
             transition={{ duration: 0.65, delay: 0.08 }}
             className="mt-7 sm:mt-8 grid grid-cols-2 max-w-[230px] mx-auto sm:max-w-none sm:flex sm:flex-wrap sm:items-center sm:justify-center gap-5 sm:gap-7"
           >
-            <DialCard value={timeLeft.days} label="Days" />
-            <DialCard value={timeLeft.hours} label="Hours" />
-            <DialCard value={timeLeft.minutes} label="Minutes" />
-            <DialCard value={timeLeft.seconds} label="Seconds" />
+            <DialCard value={timeLeft.days} label="દિવસ" />
+            <DialCard value={timeLeft.hours} label="કલાક" />
+            <DialCard value={timeLeft.minutes} label="મિનિટ" />
+            <DialCard value={timeLeft.seconds} label="સેકન્ડ" />
           </motion.div>
         )}
 

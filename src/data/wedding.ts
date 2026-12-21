@@ -1,11 +1,16 @@
 import rawDetails from '../../wedding-details.json';
 
 export interface CeremonySession {
-  timeOfDay: string;
+  id: string;
+  timeOfDay: 'morning' | 'evening';
+  timeBadgeLabel: string;
+  timeDisplay: string;
   name: string;
-  subtitle: string;
-  description: string;
-  attire: string;
+  verse: string;
+  venueNote?: {
+    title: string;
+    address: string;
+  };
   accent: 'marigold' | 'peacock' | 'sandalwood' | 'crimson';
   illustration: {
     webp: string;
@@ -13,6 +18,7 @@ export interface CeremonySession {
     alt: string;
     width: number;
     height: number;
+    compact?: boolean;
   };
   startHour24: number;
   startMinute: number;
@@ -23,91 +29,271 @@ export interface WeddingDay {
   date: string;
   displayDate: string;
   dayLabel: string;
+  tabLabel: string;
+  samvatLine: string;
   sessions: CeremonySession[];
 }
 
-const SESSION_META: Record<
-  string,
-  Omit<CeremonySession, 'timeOfDay' | 'name'>
-> = {
-  Haldi: {
-    subtitle: 'Ubtan, Marigold Showers & Joyful Blessings',
-    description:
-      'A sunlit morning of sacred turmeric, fragrant jasmine, folk melodies, and warm laughter as family and friends shower Priyanshi & Darshit with auspicious golden blessings.',
-    attire: 'Shades of Marigold, Mustard & Ivory',
-    accent: 'marigold',
-    illustration: {
-      webp: './images/haldi.webp',
-      png: './images/haldi.png',
-      alt: 'Watercolor illustration of brass bowls filled with turmeric, marigold blossoms, and banana leaves for the Haldi ceremony',
-      width: 836,
-      height: 472,
-    },
-    startHour24: 9,
-    startMinute: 30,
-    durationHours: 3,
+export interface FamilyPair {
+  left: string;
+  right: string;
+}
+
+const GUJARATI_DAYS: WeddingDay[] = [
+  {
+    date: '2027-01-25',
+    displayDate: '25 જાન્યુઆરી 2027',
+    dayLabel: 'દિવસ 1 — સોમવાર',
+    tabLabel: 'દિવસ 1 • 25 જાન્યુઆરી 2027',
+    samvatLine: 'સંવત 2083 ના પોષ વદ ચોથ ને સોમવાર તા. 25/01/2027 ના શુભ દિને',
+    sessions: [
+      {
+        id: 'ganesh-sthapana',
+        timeOfDay: 'morning',
+        timeBadgeLabel: 'સવારે 9:30 કલાકે',
+        timeDisplay: 'સવારે 9:30 કલાકે.',
+        name: 'ગણેશ સ્થાપના',
+        verse:
+          '” ॥ વક્રતુંડ મહાકાય, સૂર્યકોટિ સમપ્રભ, નિર્વિઘ્નં કુરુમેદેવ, સર્વકાર્યેષુ સર્વદા ॥ ગણપતિ બાપાના પાવન આશીર્વાદ સાથે લગ્નોત્સવનો શુભારંભ...”',
+        accent: 'crimson',
+        illustration: {
+          webp: './images/ganesha.webp',
+          png: './images/Ganesha.png',
+          alt: 'શ્રી ગણેશજીનું ચિત્ર',
+          width: 384,
+          height: 399,
+          compact: true,
+        },
+        startHour24: 9,
+        startMinute: 30,
+        durationHours: 1,
+      },
+      {
+        id: 'pithi',
+        timeOfDay: 'morning',
+        timeBadgeLabel: 'સવારે 10:30 કલાકે',
+        timeDisplay: 'સવારે 10:30 કલાકે.',
+        name: 'પીઠી',
+        verse:
+          '” હળદરના રંગે રંગાશે લાડકડીના ગાલ, સ્નેહીજનોના આશીર્વાદ થી ખીલશે ખુશીઓની મશાલ”',
+        accent: 'marigold',
+        illustration: {
+          webp: './images/haldi.webp',
+          png: './images/haldi.png',
+          alt: 'પીઠી પ્રસંગનું વૉટરકલર ચિત્ર',
+          width: 836,
+          height: 472,
+        },
+        startHour24: 10,
+        startMinute: 30,
+        durationHours: 2.5,
+      },
+      {
+        id: 'garba-sangeet',
+        timeOfDay: 'evening',
+        timeBadgeLabel: 'સાંજે 6:00 કલાકે',
+        timeDisplay: 'સાંજે 6:00 કલાકે.',
+        name: 'ગરબા-સંગીત સંધ્યા',
+        verse:
+          '” સૂર હશે સંગીતના, તાલ હશે ઢોલના, રંગ હશે ગરબાના અને ઉમંગ હશે દિલના... સ્નેહીજનોના સંગાથે સજશે મહેફીલ, આવો લગ્નોત્સવની સાંજને બનાવીએ યાદગાર !”',
+        venueNote: {
+          title: '॥ રમઝટ સ્થળ ॥',
+          address: 'રમણ મુળજી હોલ, ભરૂચી નાકા, અંકલેશ્વર.',
+        },
+        accent: 'peacock',
+        illustration: {
+          webp: './images/sangeet.webp',
+          png: './images/sangeet.png',
+          alt: 'ગરબા-સંગીત સંધ્યાનું વૉટરકલર ચિત્ર',
+          width: 836,
+          height: 469,
+        },
+        startHour24: 18,
+        startMinute: 0,
+        durationHours: 4,
+      },
+    ],
   },
-  Sangeet: {
-    subtitle: 'Rhythm, Melodies & Family Celebrations',
-    description:
-      'As dusk settles over Ankleshwar, join both Kayasth families for an enchanting evening of soulful music, choreographed dances, sparkling lights, and joyous celebration.',
-    attire: 'Peacock Jewel Tones & Festive Sparkle',
-    accent: 'peacock',
-    illustration: {
-      webp: './images/sangeet.webp',
-      png: './images/sangeet.png',
-      alt: 'Watercolor illustration of a couple dancing with dholak and tabla drums under festive lights for Sangeet night',
-      width: 836,
-      height: 469,
-    },
-    startHour24: 19,
-    startMinute: 0,
-    durationHours: 4,
+  {
+    date: '2027-01-26',
+    displayDate: '26 જાન્યુઆરી 2027',
+    dayLabel: 'દિવસ 2 — મંગળવાર',
+    tabLabel: 'દિવસ 2 • 26 જાન્યુઆરી 2027',
+    samvatLine: 'સંવત 2083 ના પોષ વદ પાંચમ ને મંગળવાર તા. 26/01/2027 ના શુભ દિને',
+    sessions: [
+      {
+        id: 'mandap-muhurat',
+        timeOfDay: 'morning',
+        timeBadgeLabel: 'સવારે 7:30 કલાકે',
+        timeDisplay: 'સવારે 7:30 કલાકે.',
+        name: 'મંડપ મુહુર્ત',
+        verse: '” ઢોલીડાના ઢોલે, શરણાઈના શૂરે, રૂડા માંડવડા રોપાશે...”',
+        accent: 'sandalwood',
+        illustration: {
+          webp: './images/venue.webp',
+          png: './images/Venue.png',
+          alt: 'ફૂલોથી શણગારેલા લગ્ન મંડપનું ચિત્ર',
+          width: 1921,
+          height: 819,
+        },
+        startHour24: 7,
+        startMinute: 30,
+        durationHours: 0.5,
+      },
+      {
+        id: 'grahshanti',
+        timeOfDay: 'morning',
+        timeBadgeLabel: 'સવારે 8:00 કલાકે',
+        timeDisplay: 'સવારે 8:00 કલાકે.',
+        name: 'ગ્રહશાંતિ',
+        verse:
+          '” વેદ મંત્રોના પવિત્ર ગુંજારવ સાથે, કુળદેવીના આશીર્વાદ ની સાથે, સુખ, શાંતિ અને સમૃદ્ધિના સંકલ્પ સાથે, આવો ઉજવીએ ગ્રહશાંતિનો પાવન પ્રસંગ...”',
+        accent: 'sandalwood',
+        illustration: {
+          webp: './images/mehendi.webp',
+          png: './images/mehendi.png',
+          alt: 'ગ્રહશાંતિ અને મહેંદી પ્રસંગનું વૉટરકલર ચિત્ર',
+          width: 834,
+          height: 450,
+        },
+        startHour24: 8,
+        startMinute: 0,
+        durationHours: 3,
+      },
+      {
+        id: 'priti-bhojan',
+        timeOfDay: 'evening',
+        timeBadgeLabel: 'સાંજે 6:30 કલાકે',
+        timeDisplay: 'સાંજે 6:30 કલાકે.',
+        name: 'પ્રીતિ ભોજન',
+        verse:
+          '” લગ્નના આ મંગલમય અવસરે, આપશ્રી સહ પરિવાર પધારી અમારા આનંદના સહભાગી બની, પ્રીતિ ભોજન સ્વીકારો.”',
+        accent: 'marigold',
+        illustration: {
+          webp: './images/countdown-top.webp',
+          png: './images/countdown-top.png',
+          alt: 'કમળ અને ફૂલોના તોરણનું ચિત્ર',
+          width: 1942,
+          height: 435,
+        },
+        startHour24: 18,
+        startMinute: 30,
+        durationHours: 3,
+      },
+      {
+        id: 'hast-melap',
+        timeOfDay: 'evening',
+        timeBadgeLabel: 'સાંજે 7:00 કલાકે',
+        timeDisplay: 'સાંજે 7:00 કલાકે.',
+        name: 'હસ્ત મેળાપ',
+        verse:
+          '” શુભ ઘડી, શુભ મુહુર્તે, વેદ મંત્રોના પવિત્ર નાદ સાથે, સ્નેહ અને સંસ્કારના બંધને બંધાશે બે પવિત્ર હૃદય...”',
+        accent: 'crimson',
+        illustration: {
+          webp: './images/wedding.webp',
+          png: './images/wedding.png',
+          alt: 'હસ્ત મેળાપ અને લગ્ન મંડપનું વૉટરકલર ચિત્ર',
+          width: 834,
+          height: 493,
+        },
+        startHour24: 19,
+        startMinute: 0,
+        durationHours: 3.5,
+      },
+    ],
   },
-  Grahshanti: {
-    subtitle: 'Sacred Vedic Harmony & Ancestral Blessings',
-    description:
-      'A serene morning invocation of peace, sacred mantras, henna adornments, and the ceremonial Mandap Mahurat—seeking divine grace and harmony for the couple’s new beginning.',
-    attire: 'Traditional Silk, Bandhani & Warm Pastels',
-    accent: 'sandalwood',
-    illustration: {
-      webp: './images/mehendi.webp',
-      png: './images/mehendi.png',
-      alt: 'Watercolor illustration of henna-adorned bridal hands with bangles and floral vines',
-      width: 834,
-      height: 450,
-    },
-    startHour24: 9,
-    startMinute: 0,
-    durationHours: 3,
-  },
-  Wedding: {
-    subtitle: 'Baraat Welcome, Varmala & Saptapadi Pheras',
-    description:
-      'The grand union of Priyanshi & Darshit—celebrating the Baraat welcome, garland exchange, sacred fire vows, and eternal togetherness surrounded by loved ones.',
-    attire: 'Crimson, Antique Gold & Traditional Heritage',
-    accent: 'crimson',
-    illustration: {
-      webp: './images/wedding.webp',
-      png: './images/wedding.png',
-      alt: 'Watercolor illustration of an ornate floral wedding mandap with the sacred havan fire',
-      width: 834,
-      height: 493,
-    },
-    startHour24: 18,
-    startMinute: 30,
-    durationHours: 5,
-  },
-};
+];
 
 export const weddingData = {
-  couple: rawDetails.couple,
+  couple: {
+    bride: {
+      name: 'પ્રિયાંશી',
+      displayTitle: 'ચિ. પ્રિયાંશી',
+      father: 'સંજયકુમાર ચંપકભાઈ કાયસ્થ',
+      mother: 'પ્રતિમાબેન સંજયકુમાર કાયસ્થ',
+    },
+    groom: {
+      name: 'દર્શિતકુમાર',
+      displayTitle: 'ચિ. દર્શિતકુમાર',
+      father: 'હેમંતભાઈ કંચનલાલ કાયસ્થ',
+      mother: 'પ્રતિક્ષાબેન હેમંતભાઈ કાયસ્થ',
+      city: 'વડોદરા નિવાસી',
+    },
+  },
   venue: {
     ...rawDetails.venue,
+    nameGu: 'રમણ મુળજી હોલ, અંકલેશ્વર',
+    hallShortGu: 'રમણ મુળજી હોલ',
+    cityGu: 'અંકલેશ્વર, ગુજરાત',
+    addressGu: 'રમણ મુળજી હોલ, એન. ડી. નગર પાસે, ભરૂચી નાકા, અંકલેશ્વર - 393001.',
+    mapBadgeGu: 'રમણ મુળજી હોલ • ભરૂચી નાકા, અંકલેશ્વર',
     qrCodePath: './images/venue-qr.jpeg',
     embedQuery: encodeURIComponent(
       `${rawDetails.venue.name}, ${rawDetails.venue.address}`
     ),
+  },
+  residence: {
+    title: 'નિમંત્રક',
+    names: [
+      'શ્રી સંજયકુમાર ચંપકભાઈ કાયસ્થ',
+      'અ.સૌ. પ્રતિમાબેન સંજયકુમાર કાયસ્થ',
+      'ચિ. અભિષેક સંજયકુમાર કાયસ્થ',
+    ],
+    address:
+      'A-5, શિવદર્શન બંગ્લોઝ, રવિદર્શનની બાજુમાં, નવીદીવીની સામે, ભરૂચીનાકા, અંકલેશ્વર - 393001.',
+    phones: ['9825362684', '9638796077'],
+  },
+  mosaal: {
+    title: '॥ હરખના હૈયે આવકારતા મોસાળ ॥',
+    verse:
+      'ચિ. પ્રિયાંશીના મામેરાની રૂડી છાબો લઈને, આનંદની સીમા પાર કરી બહેનના આંગણે અવસર આવ્યો છે અનેરો, ચાલો રૂડા મામેરા શોભાવીએ.',
+    pairs: [
+      {
+        left: 'સ્વ. શ્રી ભૂપેન્દ્રભાઈ નટવરલાલ કાયસ્થ',
+        right: 'સ્વ. જ્યોત્સનાબેન ભૂપેન્દ્રભાઈ કાયસ્થ',
+      },
+      {
+        left: 'સ્વ. સ્નેહલભાઈ ભૂપેન્દ્રભાઈ કાયસ્થ',
+        right: 'સ્વ. સ્મીતાબેન ભૂપેન્દ્રભાઈ કાયસ્થ',
+      },
+      {
+        left: 'શ્રી અજયકુમાર હસમુખલાલ કાયસ્થ',
+        right: 'અ.સૌ. મનીષાબેન અજયકુમાર કાયસ્થ',
+      },
+      {
+        left: 'શ્રી રાજલકુમાર અલ્પેશભાઈ કાયસ્થ',
+        right: 'અ.સૌ. યેશાબેન રાજલકુમાર કાયસ્થ',
+      },
+      {
+        left: 'ચિ. કુશ અજયભાઈ કાયસ્થ',
+        right: 'ચિ. ક્રિશ અજયભાઈ કાયસ્થ',
+      },
+    ] as FamilyPair[],
+  },
+  mithoTahuko: {
+    title: '॥ મીઠો ટહુકો ॥',
+    abhishek:
+      'પાંપણની જાજમ પાથરી પ્રતિક્ષા કરીશું આપના આગમનની, પારકી થઈ રહી છે, પોતાની આંખડી ભીની થઈ સહુની -"દીદી" જાય છે મુકીને મમતા પિયરની, - અભિષેક...',
+    kids:
+      'હસતી અને હસાવતી, સુંદર અને સોહામણી, માણેક કરતા મોંઘી, સોના કરતા સવાયી, રૂપા કરતા રૂડી એવી મારી લાડલી વ્હાલસોયી માસી અને ફોઈ ... - હેત્વી, અન્વી, ક્રિશીવ, પ્રિયાંશ, ધ્રિત, રૂદ્રાંશ,',
+  },
+  blessingPoem: {
+    heading: '॥ આશીર્વચન તને વ્હાલી દિકરી... પ્રિયાંશી... ॥',
+    stanza1: [
+      'તને પાંખો તો આપી છે, હવે ક્ષિતિજે ઉડવાની મોકળાશ મળે....',
+      'પ્રભુતામા પગલા પડતા જ તને આનંદની અઢળક ભીનાશ મળે...',
+      'અમારા આંગણે ઉગેલા પુષ્પ થકી, હવે સાસરે સર્વત્ર સુવાસ મળે...',
+      'તુ લક્ષ્મી તો છે જ, તારા રૂપે અષ્ટલક્ષ્મીનો અમને અવતાર મળે...',
+    ],
+    stanza2: [
+      'પારણે થી પાનેતર સુધી પહોંચેલ મારી વ્હાલી દીકરીને...',
+      'અમારી પ્રાર્થનાનો સાક્ષાત્કાર છે તુ, ઘરને સજીવ કરતી મીઠો સહવાસ છે તુ,',
+      'કોણ કહે છે દીકરી પારકી થાપણ છે ?',
+      'પિયર અને સાસરાના JOINT ACCOUNT માં મુકેલ પારસમણી નો પ્રકાશ છે તુ...',
+      'ગુણો નો કરિયાવર આપું છું તને, બાકી સંસ્કારોની સાચી ભીનાશ છે તુ...',
+      'હંમેશા યાદ રાખજે, મમ્મીનો પડછાયો અને અમારી આત્માનો ધબકાર છે તુ...',
+    ],
+    signature: '- મમ્મી, પપ્પા, અભી.',
   },
   media: {
     couplePhotoPath: './images/couple.jpeg',
@@ -130,36 +316,11 @@ export const weddingData = {
     heroTemplePath: './images/hero.png',
     heroTempleWebpPath: './images/hero.webp',
     heroTempleMobileWebpPath: './images/hero-mobile.webp',
-    songPath: (rawDetails.media as { song?: string }).song ?? null,
+    songPath: encodeURI(
+      './audio/Lakhi Re Kankotari  Harissh Patel  Official Kankotari Song 2025  Traditional Wedding Vibes - HARISSH PATEL-128k.mp3'
+    ),
   },
-  // Wedding ceremony main target in IST (+05:30): 26th Jan 2027 Evening
-  weddingTimestampIso: '2027-01-26T18:30:00+05:30',
-  days: rawDetails.events.map((day, idx): WeddingDay => ({
-    date: day.date,
-    displayDate: day.displayDate,
-    dayLabel: idx === 0 ? 'Day I — Utsav Eve' : 'Day II — Shubh Vivah',
-    sessions: day.sessions.map((s) => {
-      const meta = SESSION_META[s.name] ?? {
-        subtitle: 'Sacred Wedding Celebration',
-        description: 'Join us with your blessings and warm presence.',
-        attire: 'Traditional Festive Attire',
-        accent: 'crimson' as const,
-        illustration: {
-          webp: './images/wedding.webp',
-          png: './images/wedding.png',
-          alt: 'Watercolor wedding ceremony illustration',
-          width: 834,
-          height: 493,
-        },
-        startHour24: s.timeOfDay.toLowerCase().includes('morning') ? 9 : 18,
-        startMinute: 30,
-        durationHours: 3,
-      };
-      return {
-        timeOfDay: s.timeOfDay,
-        name: s.name,
-        ...meta,
-      };
-    }),
-  })),
+  // Hast Melap ceremony target in IST (+05:30): 26th Jan 2027, 7:00 PM
+  weddingTimestampIso: '2027-01-26T19:00:00+05:30',
+  days: GUJARATI_DAYS,
 };

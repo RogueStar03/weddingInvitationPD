@@ -125,7 +125,7 @@ export const JharokhaDivider: React.FC<{
         />
       </svg>
       {label && (
-        <span className="font-serif italic tracking-[0.2em] uppercase text-xs sm:text-sm text-[#7D1128]">
+        <span className="font-serif tracking-[0.04em] text-sm sm:text-base font-medium text-[#7D1128]">
           {label}
         </span>
       )}

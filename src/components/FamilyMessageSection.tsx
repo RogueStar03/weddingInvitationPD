@@ -4,7 +4,7 @@ import { weddingData } from '../data/wedding';
 import { FloralLetterFrame } from './WatercolorDecor';
 
 export const FamilyMessageSection: React.FC = () => {
-  const { bride, groom } = weddingData.couple;
+  const { blessingPoem } = weddingData;
 
   return (
     <section
@@ -20,36 +20,31 @@ export const FamilyMessageSection: React.FC = () => {
       >
         <FloralLetterFrame>
           <div className="text-center max-w-xl mx-auto">
-            <p className="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-[#966B20] font-semibold">
-              With Warmth &amp; Gratitude
-            </p>
-            <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-bold text-[#7D1128]">
-              A Message from Our Families
+            <h2 className="font-serif text-xl sm:text-2xl md:text-3xl font-bold text-[#7D1128] leading-snug">
+              {blessingPoem.heading}
             </h2>
 
-            <div className="mt-5 space-y-4 font-serif text-lg sm:text-xl text-[#4E3629] leading-relaxed">
-              <p>
-                We are truly delighted to share this joyous occasion with our cherished family and friends. Your gracious presence, laughter, and heartfelt blessings mean the world to us as{' '}
-                <span className="font-semibold text-[#7D1128]">
-                  {bride.name}
-                </span>{' '}
-                &amp;{' '}
-                <span className="font-semibold text-[#7D1128]">
-                  {groom.name}
-                </span>{' '}
-                begin their new journey together.
-              </p>
-              <p className="italic text-[#6B4B3B] text-base sm:text-lg">
-                We look forward to welcoming you warmly to Ankleshwar and celebrating every auspicious moment by your side.
-              </p>
+            <div className="mt-5 space-y-1.5 font-serif text-[15px] sm:text-lg text-[#4E3629] leading-relaxed">
+              {blessingPoem.stanza1.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
             </div>
 
-            <div className="mt-6 pt-5 border-t border-[#C8963E]/30 space-y-1">
-              <p className="font-serif text-base sm:text-lg font-semibold text-[#7D1128]">
-                — With love, The Kayasth Families
-              </p>
-              <p className="text-xs sm:text-sm text-[#5C3A28]">
-                Shri {bride.father} &amp; Smt. {bride.mother} • Shri {groom.father} &amp; Smt. {groom.mother}
+            <div className="my-5 flex items-center justify-center gap-3" aria-hidden="true">
+              <span className="h-px w-12 bg-[#C8963E]/50" />
+              <span className="text-[#C8963E] text-sm">❖</span>
+              <span className="h-px w-12 bg-[#C8963E]/50" />
+            </div>
+
+            <div className="space-y-1.5 font-serif text-[15px] sm:text-lg text-[#4E3629] leading-relaxed">
+              {blessingPoem.stanza2.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </div>
+
+            <div className="mt-6 pt-4 border-t border-[#C8963E]/30">
+              <p className="font-serif text-base sm:text-lg font-bold text-[#7D1128]">
+                {blessingPoem.signature}
               </p>
             </div>
           </div>

@@ -110,17 +110,17 @@ class RoyalAudioEngine {
     if (this.isPlaying) return true;
     this.isPlaying = true;
 
-    // Attempt custom MP3 in background; immediately start built-in wedding melody unless custom track succeeds
-    void this.tryCustomMp3().then((ok) => {
-      if (ok && this.isPlaying) {
-        this.stopSynthOnly();
-      }
-    });
-
-    if (!this.usingCustomTrack) {
-      return this.startSynth();
+    // Prefer configured custom audio track; fall back to built-in melody only if it fails to play
+    if (weddingData.media.songPath) {
+      void this.tryCustomMp3().then((ok) => {
+        if (!ok && this.isPlaying && !this.usingCustomTrack) {
+          this.startSynth();
+        }
+      });
+      return true;
     }
-    return true;
+
+    return this.startSynth();
   }
 
   private startSynth(): boolean {

@@ -1,41 +1,15 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, Calendar, MapPin } from 'lucide-react';
+import { Calendar, MapPin } from 'lucide-react';
 import { weddingData } from '../data/wedding';
-
-function formatWeddingDateRange(): string {
-  const days = weddingData.days;
-  if (days.length >= 2) {
-    const firstDayToken = days[0].displayDate.split(' ')[0];
-    return `${firstDayToken} – ${days[days.length - 1].displayDate}`;
-  }
-  return days[0]?.displayDate ?? '';
-}
-
-function getVenueParts(): { venueName: string; location: string } {
-  const fullName = weddingData.venue.name;
-  const parts = fullName.split(',').map((part) => part.trim());
-  if (parts.length >= 2) {
-    return {
-      venueName: parts[0],
-      location: `${parts.slice(1).join(', ')}, Gujarat`,
-    };
-  }
-  return {
-    venueName: fullName,
-    location: 'Ankleshwar, Gujarat',
-  };
-}
 
 export const HeroSection: React.FC = () => {
   const { bride, groom } = weddingData.couple;
-  const dateLabel = formatWeddingDateRange();
-  const { venueName, location } = getVenueParts();
 
   return (
     <section
       id="top"
-      aria-label="Wedding Invitation Hero"
+      aria-label="શુભ વિવાહ નિમંત્રણ"
       className="relative w-full overflow-hidden pt-5 sm:pt-7 md:min-h-[100svh] flex flex-col justify-end bg-gradient-to-b from-[#FAF3E3] via-[#FCF5E8] to-[#FAF3E3]"
     >
       {/* Full-Width, Full-Bleed Ambaji Temple Watercolor Artwork */}
@@ -59,7 +33,7 @@ export const HeroSection: React.FC = () => {
         />
         <img
           src={weddingData.media.heroTemplePath}
-          alt="Full-width watercolor illustration of Ambaji Temple with its central golden shikhara and marble mandapam"
+          alt="અંબાજી મંદિરનું વૉટરકલર ચિત્ર"
           width={1672}
           height={941}
           loading="eager"
@@ -82,7 +56,7 @@ export const HeroSection: React.FC = () => {
             <source srcSet={weddingData.media.ganeshaWebpPath} type="image/webp" />
             <img
               src={weddingData.media.ganeshaPath}
-              alt="Lord Ganesha"
+              alt="શ્રી ગણેશજી"
               width={384}
               height={399}
               loading="eager"
@@ -93,18 +67,18 @@ export const HeroSection: React.FC = () => {
           </picture>
 
           {/* Auspicious Invocation */}
-          <p className="mt-1 text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-[#6B4B3B] font-medium">
-            Om Shri Ganeshaya Namah
+          <p className="mt-1 font-serif text-xs sm:text-sm tracking-[0.06em] text-[#6B4B3B] font-semibold">
+            ॥ શ્રી ગણેશાય નમઃ ॥
           </p>
 
           {/* Short Family Invitation Message */}
-          <p className="mt-1.5 sm:mt-2 max-w-[300px] sm:max-w-2xl font-serif text-[15px] sm:text-[1.1rem] leading-snug text-[#4E3629]">
-            Together with the Kayasth families, we cordially invite you to celebrate the auspicious wedding of
+          <p className="mt-1.5 sm:mt-2 max-w-[320px] sm:max-w-2xl font-serif text-[15px] sm:text-[1.08rem] leading-snug text-[#4E3629]">
+            કાયસ્થ પરિવાર તરફથી, આપ સૌને આ મંગલમય શુભ વિવાહમાં પધારવા ભાવભર્યું નિમંત્રણ છે.
           </p>
 
           {/* Bride & Groom Names — Visual Focal Point */}
-          <h1 className="mt-1 sm:mt-1.5 flex flex-col sm:flex-row items-center justify-center gap-0 sm:gap-5 font-serif font-semibold text-[#7D1128] tracking-tight">
-            <span className="text-[2.45rem] leading-[1.02] sm:text-[3.1rem] md:text-[3.35rem]">
+          <h1 className="mt-1.5 sm:mt-2 flex flex-col sm:flex-row items-center justify-center gap-0 sm:gap-5 font-serif font-bold text-[#7D1128] leading-tight">
+            <span className="text-[2.2rem] leading-[1.12] sm:text-[2.85rem] md:text-[3.1rem]">
               {bride.name}
             </span>
 
@@ -113,14 +87,14 @@ export const HeroSection: React.FC = () => {
               aria-hidden="true"
             >
               <span className="sm:hidden h-px w-8 bg-[#B88F4A]/55" />
-              <span className="font-serif italic font-normal text-2xl sm:text-3xl text-[#9E7843]">
+              <span className="font-serif font-normal text-2xl sm:text-3xl text-[#9E7843]">
                 &amp;
               </span>
               <span className="sm:hidden h-px w-8 bg-[#B88F4A]/55" />
             </span>
             <span className="sr-only">&amp;</span>
 
-            <span className="text-[2.45rem] leading-[1.02] sm:text-[3.1rem] md:text-[3.35rem]">
+            <span className="text-[2.2rem] leading-[1.12] sm:text-[2.85rem] md:text-[3.1rem]">
               {groom.name}
             </span>
           </h1>
@@ -147,38 +121,31 @@ export const HeroSection: React.FC = () => {
 
           {/* Wedding Date & Venue */}
           <div className="mt-1.5 flex flex-col items-center gap-0.5">
-            <p className="inline-flex items-center gap-1.5 font-serif text-[1.1rem] sm:text-[1.22rem] font-semibold text-[#3B241C] tracking-wide">
+            <p className="inline-flex items-center gap-1.5 font-serif text-[1.08rem] sm:text-[1.2rem] font-semibold text-[#3B241C]">
               <Calendar
                 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#7D1128]/80 shrink-0"
                 aria-hidden="true"
               />
-              <span>{dateLabel}</span>
+              <span>25 – 26 જાન્યુઆરી 2027</span>
             </p>
-            <p className="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm text-[#58635A] tracking-wide">
+            <p className="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm text-[#58635A]">
               <MapPin
                 className="w-3.5 h-3.5 text-[#7D1128]/75 shrink-0"
                 aria-hidden="true"
               />
               <span>
-                <span className="font-medium text-[#4E3629]">{venueName}</span>
+                <span className="font-medium text-[#4E3629]">
+                  {weddingData.venue.hallShortGu}
+                </span>
                 <span className="mx-1.5 text-[#B88F4A]" aria-hidden="true">
                   •
                 </span>
-                <span>{location}</span>
+                <span>{weddingData.venue.cityGu}</span>
               </span>
             </p>
           </div>
         </motion.div>
       </div>
-
-      {/* Minimal Scroll Navigation Cue */}
-      <a
-        href="#families"
-        aria-label="Scroll to family invitation"
-        className="absolute bottom-2.5 sm:bottom-4 left-1/2 -translate-x-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#FAF3E3]/90 border border-[#B88F4A]/65 text-[#7D1128] flex items-center justify-center shadow-sm hover:bg-[#FAF3E3] hover:border-[#7D1128]/60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7D1128]"
-      >
-        <ArrowDown className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-      </a>
     </section>
   );
 };

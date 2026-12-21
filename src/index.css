@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Noto Serif Gujarati", "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Noto Serif Gujarati", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Noto Sans Gujarati", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-devanagari: "Noto Serif Devanagari", serif;
   --font-gujarati: "Noto Serif Gujarati", serif;
 

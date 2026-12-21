@@ -66,7 +66,7 @@ export const CouplePortraitArch: React.FC<CouplePortraitArchProps> = ({
         <source srcSet={weddingData.media.couplePhotoWebpPath} type="image/webp" />
         <img
           src={weddingData.media.couplePhotoPath}
-          alt={`${weddingData.couple.bride.name} and ${weddingData.couple.groom.name} in traditional wedding attire`}
+          alt={`${weddingData.couple.bride.name} અને ${weddingData.couple.groom.name}`}
           width={1017}
           height={1280}
           loading="lazy"

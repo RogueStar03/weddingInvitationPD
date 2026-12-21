@@ -11,7 +11,8 @@ function toUtcIcsTimestamp(
   minuteIst: number
 ): string {
   const [y, m, d] = dateStr.split('-').map(Number);
-  const istMs = Date.UTC(y, m - 1, d, hourIst, minuteIst, 0) - 5.5 * 3600 * 1000;
+  const istMs =
+    Date.UTC(y, m - 1, d, hourIst, minuteIst, 0) - 5.5 * 3600 * 1000;
   const dt = new Date(istMs);
   return (
     dt.getUTCFullYear() +
@@ -34,15 +35,17 @@ export function buildGoogleCalendarUrl(
     session.startHour24,
     session.startMinute
   );
-  const end = toUtcIcsTimestamp(
-    dateStr,
-    session.startHour24 + session.durationHours,
-    session.startMinute
-  );
+  const totalStartMinutes =
+    session.startHour24 * 60 +
+    session.startMinute +
+    Math.round(session.durationHours * 60);
+  const endHour = Math.floor(totalStartMinutes / 60);
+  const endMin = totalStartMinutes % 60;
+  const end = toUtcIcsTimestamp(dateStr, endHour, endMin);
 
-  const title = `${session.name} — Priyanshi & Darshit's Wedding`;
-  const details = `${session.subtitle} (${session.timeOfDay} Session)\n\n${session.description}\n\nAttire: ${session.attire}\nMap: ${weddingData.venue.mapsUrl}`;
-  const location = `${weddingData.venue.name}, ${weddingData.venue.address}`;
+  const title = `${session.name} — પ્રિયાંશી & દર્શિતકુમાર શુભ વિવાહ`;
+  const details = `${session.timeDisplay}\n${session.verse}\n\nનકશો: ${weddingData.venue.mapsUrl}`;
+  const location = weddingData.venue.addressGu;
 
   const params = new URLSearchParams({
     action: 'TEMPLATE',
@@ -64,28 +67,30 @@ export function downloadSessionIcs(
     session.startHour24,
     session.startMinute
   );
-  const end = toUtcIcsTimestamp(
-    dateStr,
-    session.startHour24 + session.durationHours,
-    session.startMinute
-  );
+  const totalStartMinutes =
+    session.startHour24 * 60 +
+    session.startMinute +
+    Math.round(session.durationHours * 60);
+  const endHour = Math.floor(totalStartMinutes / 60);
+  const endMin = totalStartMinutes % 60;
+  const end = toUtcIcsTimestamp(dateStr, endHour, endMin);
   const nowStamp = toUtcIcsTimestamp(
     new Date().toISOString().slice(0, 10),
     12,
     0
   );
 
-  const summary = `${session.name} - Priyanshi & Darshit Wedding`;
-  const description = `${session.subtitle} (${session.timeOfDay} Session)\\n${session.description}\\nMaps: ${weddingData.venue.mapsUrl}`;
-  const location = `${weddingData.venue.name}, ${weddingData.venue.address}`;
+  const summary = `${session.name} - પ્રિયાંશી & દર્શિતકુમાર શુભ વિવાહ`;
+  const description = `${session.timeDisplay}\\n${session.verse}\\nMaps: ${weddingData.venue.mapsUrl}`;
+  const location = weddingData.venue.addressGu;
 
   const icsContent = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Priyanshi & Darshit//Royal Wedding Invitation//EN',
+    'PRODID:-//Priyanshi & Darshitkumar//Gujarati Wedding Invitation//GU',
     'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT',
-    `UID:${dateStr}-${session.name.toLowerCase()}@priyanshi-darshit-wedding`,
+    `UID:${dateStr}-${session.id}@priyanshi-darshit-wedding`,
     `DTSTAMP:${nowStamp}`,
     `DTSTART:${start}`,
     `DTEND:${end}`,
@@ -100,7 +105,7 @@ export function downloadSessionIcs(
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `Priyanshi-Darshit-${session.name}.ics`;
+  a.download = `Priyanshi-Darshit-${session.id}.ics`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
