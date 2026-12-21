@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { weddingData } from '../data/wedding';
 import { WatercolorPicture } from './WatercolorDecor';
 
@@ -38,18 +38,9 @@ const DialCard: React.FC<{ value: number; label: string }> = ({
     <div className="relative flex flex-col items-center">
       <div className="relative w-20 h-24 sm:w-28 sm:h-32 rounded-t-[44px] rounded-b-2xl bg-[#FFFBF2] border border-[#C8963E]/65 shadow-[0_10px_26px_rgba(125,17,40,0.07)] flex flex-col items-center justify-center overflow-hidden">
         <div className="absolute top-1.5 inset-x-3 h-px bg-gradient-to-r from-transparent via-[#C8963E]/55 to-transparent" />
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.span
-            key={formatted}
-            initial={{ y: 6, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -6, opacity: 0 }}
-            transition={{ duration: 0.14, ease: 'easeOut' }}
-            className="font-serif text-3xl sm:text-5xl font-bold text-[#7D1128] tabular-nums"
-          >
-            {formatted}
-          </motion.span>
-        </AnimatePresence>
+        <span className="font-serif text-3xl sm:text-5xl font-bold text-[#7D1128] tabular-nums">
+          {formatted}
+        </span>
       </div>
       <span className="mt-2 text-xs sm:text-sm text-[#6B4B3B] font-semibold">
         {label}
@@ -71,7 +62,7 @@ export const CountdownSection: React.FC = () => {
   return (
     <section
       id="countdown"
-      className="relative scroll-mt-20 py-12 sm:py-16 px-4 sm:px-6 bg-gradient-to-b from-[#FAF3E3] via-[#F9EFE0] to-[#FAF3E3] overflow-hidden"
+      className="relative scroll-mt-20 py-7 sm:py-10 px-4 sm:px-6 bg-gradient-to-b from-[#FAF3E3] via-[#F9EFE0] to-[#FAF3E3] overflow-hidden"
     >
       <div className="relative z-10 max-w-4xl mx-auto text-center">
         {/* Top Hanging Lotus & Floral Garland Artwork */}
@@ -82,13 +73,13 @@ export const CountdownSection: React.FC = () => {
           width={1942}
           height={435}
           decorative
-          className="w-full max-w-3xl mx-auto mb-4 sm:mb-6"
+          className="w-full max-w-3xl mx-auto mb-2 sm:mb-3"
         />
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.65 }}
         >
           <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-[#7D1128]">
@@ -108,9 +99,9 @@ export const CountdownSection: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.65, delay: 0.08 }}
-            className="mt-7 sm:mt-8 grid grid-cols-2 max-w-[230px] mx-auto sm:max-w-none sm:flex sm:flex-wrap sm:items-center sm:justify-center gap-5 sm:gap-7"
+            className="mt-5 sm:mt-6 grid grid-cols-2 max-w-[230px] mx-auto sm:max-w-none sm:flex sm:flex-wrap sm:items-center sm:justify-center gap-4 sm:gap-7"
           >
             <DialCard value={timeLeft.days} label="દિવસ" />
             <DialCard value={timeLeft.hours} label="કલાક" />
@@ -127,7 +118,7 @@ export const CountdownSection: React.FC = () => {
           width={1942}
           height={295}
           decorative
-          className="w-full max-w-3xl mx-auto mt-6 sm:mt-8"
+          className="w-full max-w-3xl mx-auto mt-4 sm:mt-5"
         />
       </div>
     </section>

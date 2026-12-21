@@ -129,7 +129,7 @@ export const FloralLetterFrame: React.FC<FloralLetterFrameProps> = ({
       />
 
       <div
-        className={`relative z-10 px-[10%] sm:px-[12%] py-10 sm:py-14 ${innerClassName}`}
+        className={`relative z-10 px-[7%] sm:px-[12%] py-7 sm:py-9 ${innerClassName}`}
       >
         {children}
       </div>

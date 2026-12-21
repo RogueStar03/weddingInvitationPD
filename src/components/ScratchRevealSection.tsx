@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CalendarHeart, Download, Sparkles } from 'lucide-react';
+import { CalendarPlus, Sparkles } from 'lucide-react';
 import { weddingData } from '../data/wedding';
-import { downloadSessionIcs } from '../utils/calendar';
+import { buildGoogleCalendarUrl } from '../utils/calendar';
 import { JharokhaDivider } from './RoyalMotifs';
 
 interface ScratchRevealSectionProps {
@@ -75,15 +75,12 @@ export const ScratchRevealSection: React.FC<ScratchRevealSectionProps> = ({
     }
 
     // Center prompt on foil
-    const drawLabel = () => {
-      ctx.fillStyle = 'rgba(43, 24, 16, 0.86)';
-      ctx.font = '700 18px "Noto Serif Gujarati", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('સ્ક્રૅચ કરો', w / 2, h * 0.49);
-      ctx.font = '600 15px "Noto Serif Gujarati", serif';
-      ctx.fillText('શુભ તારીખ', w / 2, h * 0.6);
-    };
-    drawLabel();
+    ctx.fillStyle = 'rgba(43, 24, 16, 0.86)';
+    ctx.font = '700 18px "Noto Serif Gujarati", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('સ્ક્રૅચ કરો', w / 2, h * 0.49);
+    ctx.font = '600 15px "Noto Serif Gujarati", serif';
+    ctx.fillText('શુભ તારીખ', w / 2, h * 0.6);
 
     ctx.restore();
   }, [revealed]);
@@ -154,9 +151,9 @@ export const ScratchRevealSection: React.FC<ScratchRevealSectionProps> = ({
   return (
     <section
       id="save-the-date"
-      className="relative scroll-mt-20 py-14 sm:py-20 px-4 sm:px-6 overflow-hidden"
+      className="relative scroll-mt-20 py-8 sm:py-11 px-4 sm:px-6 overflow-hidden"
     >
-      <div className="max-w-3xl mx-auto text-center">
+      <div className="max-w-4xl mx-auto text-center">
         <motion.div
           initial={{ opacity: 0, y: 22 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -174,153 +171,151 @@ export const ScratchRevealSection: React.FC<ScratchRevealSectionProps> = ({
           />
         </motion.div>
 
-        {/* Heart Card Container */}
-        <div className="relative mt-4 mx-auto w-[300px] h-[276px] flex items-center justify-center select-none">
-          {/* Revealed Heart Plaque Underneath */}
-          <svg
-            viewBox="0 0 300 276"
-            className="absolute inset-0 w-full h-full drop-shadow-[0_14px_30px_rgba(125,17,40,0.14)]"
-            aria-hidden="true"
+        {/* Heart (glides left on desktop after reveal) + Right Blessing Card */}
+        <motion.div
+          layout
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className={`mt-4 flex flex-col items-center justify-center gap-6 md:gap-10 ${
+            revealed ? 'md:flex-row' : ''
+          }`}
+        >
+          {/* Enlarged Heart Card Container */}
+          <motion.div
+            layout
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="relative shrink-0 w-full max-w-[356px] sm:max-w-[440px] aspect-[300/276] flex items-center justify-center select-none"
           >
-            <path
-              d="M150 243 C24 171, 6 77, 78 39 C123 16, 150 55, 150 74 C150 55, 177 16, 222 39 C294 77, 276 171, 150 243 Z"
-              fill="#FAF3E3"
-              stroke="#C8963E"
-              strokeWidth="2.5"
-            />
-            <path
-              d="M150 233 C34 166, 16 82, 82 47 C121 26, 150 61, 150 79 C150 61, 179 26, 218 47 C284 82, 266 166, 150 233 Z"
-              fill="none"
-              stroke="#7D1128"
-              strokeOpacity="0.25"
-              strokeWidth="1"
-              strokeDasharray="4 4"
-            />
-          </svg>
-
-          {/* Revealed Text Content Inside Heart */}
-          <div className="relative z-10 px-8 pt-2 text-center">
-            <span className="text-[11px] text-[#966B20] font-semibold">
-              તારીખ સાચવી રાખો
-            </span>
-            <p className="mt-1 font-serif text-2xl font-bold text-[#7D1128] leading-tight">
-              26 જાન્યુ. 2027
-            </p>
-            <p className="text-xs font-medium text-[#0F4C5C] mt-1">
-              મંગળવાર • સાંજે શુભ વિવાહ
-            </p>
-            <p className="text-xs text-[#5C3A28] mt-1">
-              {weddingData.venue.cityGu}
-            </p>
-          </div>
-
-          {/* Scratchable Foil Canvas */}
-          <AnimatePresence>
-            {!revealed && (
-              <motion.canvas
-                ref={canvasRef}
-                exit={{ opacity: 0, scale: 1.08, transition: { duration: 0.45 } }}
-                onPointerDown={(e) => {
-                  isDrawingRef.current = true;
-                  e.currentTarget.setPointerCapture(e.pointerId);
-                  scratchAt(e.clientX, e.clientY);
-                }}
-                onPointerMove={(e) => {
-                  if (!isDrawingRef.current) return;
-                  scratchAt(e.clientX, e.clientY);
-                }}
-                onPointerUp={() => {
-                  isDrawingRef.current = false;
-                  checkCompletion();
-                }}
-                onPointerCancel={() => {
-                  isDrawingRef.current = false;
-                }}
-                className="absolute inset-0 z-20 w-[300px] h-[276px] cursor-crosshair touch-none"
-                aria-label="શુભ લગ્ન તારીખ જોવા માટે સોનેરી હૃદયને ઘસો"
+            {/* Revealed Heart Plaque Underneath */}
+            <svg
+              viewBox="0 0 300 276"
+              className="absolute inset-0 w-full h-full drop-shadow-[0_16px_34px_rgba(125,17,40,0.15)]"
+              aria-hidden="true"
+            >
+              <path
+                d="M150 243 C24 171, 6 77, 78 39 C123 16, 150 55, 150 74 C150 55, 177 16, 222 39 C294 77, 276 171, 150 243 Z"
+                fill="#FAF3E3"
+                stroke="#C8963E"
+                strokeWidth="2.5"
               />
-            )}
-          </AnimatePresence>
-        </div>
+              <path
+                d="M150 233 C34 166, 16 82, 82 47 C121 26, 150 61, 150 79 C150 61, 179 26, 218 47 C284 82, 266 166, 150 233 Z"
+                fill="none"
+                stroke="#7D1128"
+                strokeOpacity="0.25"
+                strokeWidth="1"
+                strokeDasharray="4 4"
+              />
+            </svg>
 
-        {/* Helper / Revealed Muhurat Card & Save the Date CTA */}
-        <div className="mt-5 flex flex-col items-center gap-5">
-          <AnimatePresence mode="wait">
-            {!revealed ? (
+            {/* Revealed Text Content Inside Heart — mathematically centered inside inner curve */}
+            <div className="absolute inset-x-0 top-[30.5%] z-10 flex flex-col items-center text-center pointer-events-none">
+              <span className="text-[12.5px] sm:text-[15.5px] text-[#966B20] font-semibold leading-tight">
+                તારીખ સાચવી રાખો
+              </span>
+              <p className="mt-1 sm:mt-1.5 font-serif text-[1.75rem] sm:text-[2.45rem] font-bold text-[#7D1128] leading-[1.12] whitespace-nowrap">
+                26 જાન્યુ. 2027
+              </p>
+              <p className="mt-1 sm:mt-2 text-[12.5px] sm:text-[16.5px] font-semibold text-[#7D1128]/90 leading-snug whitespace-nowrap">
+                સંવત 2083 • પોષ વદ પાંચમ
+              </p>
+              <p className="mt-1 sm:mt-1.5 text-[12px] sm:text-[15.5px] font-semibold text-[#0F4C5C] leading-snug whitespace-nowrap">
+                મંગળવાર • સાંજે શુભ વિવાહ
+              </p>
+              <p className="mt-1 sm:mt-1.5 text-[12px] sm:text-[15px] font-medium text-[#5C3A28] leading-snug whitespace-nowrap">
+                {weddingData.venue.cityGu}
+              </p>
+            </div>
+
+            {/* Scratchable Foil Canvas */}
+            <AnimatePresence>
+              {!revealed && (
+                <motion.canvas
+                  ref={canvasRef}
+                  exit={{ opacity: 0, scale: 1.08, transition: { duration: 0.45 } }}
+                  onPointerDown={(e) => {
+                    isDrawingRef.current = true;
+                    e.currentTarget.setPointerCapture(e.pointerId);
+                    scratchAt(e.clientX, e.clientY);
+                  }}
+                  onPointerMove={(e) => {
+                    if (!isDrawingRef.current) return;
+                    scratchAt(e.clientX, e.clientY);
+                  }}
+                  onPointerUp={() => {
+                    isDrawingRef.current = false;
+                    checkCompletion();
+                  }}
+                  onPointerCancel={() => {
+                    isDrawingRef.current = false;
+                  }}
+                  className="absolute inset-0 z-20 w-full h-full cursor-crosshair touch-none"
+                  aria-label="શુભ લગ્ન તારીખ જોવા માટે સોનેરી હૃદયને ઘસો"
+                />
+              )}
+            </AnimatePresence>
+          </motion.div>
+
+          {/* Right-Side Blessing Card (fades in after reveal) */}
+          <AnimatePresence>
+            {revealed && (
               <motion.div
-                key="scratch-hint"
-                exit={{ opacity: 0, y: -6, transition: { duration: 0.2 } }}
-                className="flex flex-wrap items-center justify-center gap-3"
+                key="revealed-blessing"
+                initial={{ opacity: 0, x: 24, scale: 0.96 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                transition={{ duration: 0.6, delay: 0.18, ease: 'easeOut' }}
+                className="w-full max-w-md rounded-3xl bg-gradient-to-b from-[#FFFBF2] to-[#FBF3E4] border border-[#C8963E]/60 px-6 sm:px-8 py-7 sm:py-9 shadow-[0_14px_34px_rgba(125,17,40,0.08)] flex flex-col items-center justify-center text-center"
               >
-                <span className="text-xs sm:text-sm text-[#5C3A28] inline-flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-[#C8963E]" />
-                  {scratchHintVisible
-                    ? 'આંગળી કે કર્સરથી સોનેરી હૃદયને ઘસો'
-                    : 'સંપૂર્ણ તારીખ જોવા ઘસતા રહો...'}
-                </span>
-                <button
-                  type="button"
-                  onClick={triggerReveal}
-                  className="text-xs sm:text-sm font-semibold text-[#7D1128] underline underline-offset-4 hover:text-[#0F4C5C] cursor-pointer"
+                <p className="font-serif text-base sm:text-lg md:text-[1.16rem] font-medium text-[#7D1128] leading-[1.9]">
+                  “આ નવદંપતિને અંતરના આશીર્વાદ આપી અમારો આનંદ વધારવા આપની ઉપસ્થિતિ અમારા આંગણંનું આભુષણ બની રહેશે.”
+                </p>
+
+                <div
+                  className="my-5 flex items-center justify-center gap-3"
+                  aria-hidden="true"
                 >
-                  અથવા અહીં ટૅપ કરો
-                </button>
-              </motion.div>
-            ) : (
-              <motion.div
-                key="revealed-details"
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.12, ease: 'easeOut' }}
-                className="w-full max-w-2xl flex flex-col items-center gap-5"
-              >
-                {/* Formatted Muhurat & Invitation Blessing Plaque */}
-                <div className="relative w-full rounded-3xl bg-gradient-to-b from-[#FFFBF2] to-[#FBF3E4] border border-[#C8963E]/60 px-6 sm:px-9 py-6 sm:py-8 shadow-[0_14px_34px_rgba(125,17,40,0.08)]">
-                  <div className="inline-flex items-center gap-2 rounded-full bg-[#7D1128]/8 border border-[#C8963E]/50 px-4 py-1 text-xs sm:text-sm font-semibold text-[#7D1128] mb-4">
-                    <Sparkles className="w-3.5 h-3.5 text-[#C8963E]" />
-                    <span>સંવત 2083 • પોષ વદ પાંચમ • 26/01/2027</span>
-                  </div>
-
-                  <p className="font-serif text-base sm:text-lg md:text-[1.16rem] text-[#3B241C] leading-[1.9]">
-                    સંવત 2083 ના પોષ વદ પાંચમને{' '}
-                    <span className="font-semibold text-[#7D1128]">
-                      મંગળવાર તા. 26/01/2027
-                    </span>{' '}
-                    ના શુભ દિને વેદાંતધ્વનીના ગુંજનમાં સપ્તતદીના ફેરા ફરી અગ્નિદેવની સાક્ષીએ દાંપત્ય જીવન સુત્રના બંધનમાં બંધાશે.
-                  </p>
-
-                  <div
-                    className="my-5 flex items-center justify-center gap-3"
-                    aria-hidden="true"
-                  >
-                    <span className="h-px w-14 sm:w-20 bg-gradient-to-r from-transparent to-[#C8963E]/65" />
-                    <span className="text-[#C8963E] text-sm">❖</span>
-                    <span className="h-px w-14 sm:w-20 bg-gradient-to-l from-transparent to-[#C8963E]/65" />
-                  </div>
-
-                  <p className="font-serif text-base sm:text-lg font-medium text-[#7D1128] leading-[1.85]">
-                    “આ નવદંપતિને અંતરના આશીર્વાદ આપી અમારો આનંદ વધારવા આપની ઉપસ્થિતિ અમારા આંગણંનું આભુષણ બની રહેશે.”
-                  </p>
+                  <span className="h-px w-12 sm:w-16 bg-gradient-to-r from-transparent to-[#C8963E]/65" />
+                  <span className="text-[#C8963E] text-sm">❖</span>
+                  <span className="h-px w-12 sm:w-16 bg-gradient-to-l from-transparent to-[#C8963E]/65" />
                 </div>
 
-                <motion.button
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: 0.3 }}
-                  type="button"
-                  onClick={() =>
-                    downloadSessionIcs(weddingDay.date, weddingSession)
-                  }
-                  className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs sm:text-sm font-semibold bg-[#7D1128] text-[#FAF3E3] hover:bg-[#610C1E] transition-colors cursor-pointer"
+                <a
+                  href={buildGoogleCalendarUrl(weddingDay.date, weddingSession)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs sm:text-sm font-semibold bg-[#7D1128] text-[#FAF3E3] hover:bg-[#610C1E] transition-colors"
                 >
-                  <CalendarHeart className="w-4 h-4 text-[#F3D37A]" />
-                  <span>કૅલેન્ડરમાં ઉમેરો</span>
-                  <Download className="w-3.5 h-3.5 opacity-80" />
-                </motion.button>
+                  <CalendarPlus className="w-4 h-4 text-[#F3D37A]" />
+                  <span>ગૂગલ કૅલેન્ડરમાં ઉમેરો</span>
+                </a>
               </motion.div>
             )}
           </AnimatePresence>
-        </div>
+        </motion.div>
+
+        {/* Scratch Hint (shown only before reveal) */}
+        <AnimatePresence>
+          {!revealed && (
+            <motion.div
+              key="scratch-hint"
+              exit={{ opacity: 0, y: -6, transition: { duration: 0.2 } }}
+              className="mt-5 flex flex-wrap items-center justify-center gap-3"
+            >
+              <span className="text-xs sm:text-sm text-[#5C3A28] inline-flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-[#C8963E]" />
+                {scratchHintVisible
+                  ? 'આંગળી કે કર્સરથી સોનેરી હૃદયને ઘસો'
+                  : 'સંપૂર્ણ તારીખ જોવા ઘસતા રહો...'}
+              </span>
+              <button
+                type="button"
+                onClick={triggerReveal}
+                className="text-xs sm:text-sm font-semibold text-[#7D1128] underline underline-offset-4 hover:text-[#0F4C5C] cursor-pointer"
+              >
+                અથવા અહીં ટૅપ કરો
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );

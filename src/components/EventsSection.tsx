@@ -2,14 +2,13 @@ import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   CalendarPlus,
-  Download,
   MapPin,
   Moon,
   Sparkles,
   Sun,
 } from 'lucide-react';
 import { CeremonySession, weddingData } from '../data/wedding';
-import { buildGoogleCalendarUrl, downloadSessionIcs } from '../utils/calendar';
+import { buildGoogleCalendarUrl } from '../utils/calendar';
 import { JharokhaDivider } from './RoyalMotifs';
 import { WatercolorPicture } from './WatercolorDecor';
 
@@ -64,15 +63,15 @@ export const EventsSection: React.FC = () => {
   return (
     <section
       id="events"
-      className="relative scroll-mt-20 py-14 sm:py-20 px-4 sm:px-6 bg-[#FAF3E3]"
+      className="relative scroll-mt-20 py-8 sm:py-11 px-4 sm:px-6 bg-[#FAF3E3]"
     >
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.7 }}
-          className="text-center mb-10"
+          className="text-center mb-6 sm:mb-7"
         >
           <p className="text-xs sm:text-sm tracking-[0.06em] text-[#966B20] font-semibold">
             લગ્નોત્સવના પાવન પ્રસંગો
@@ -87,7 +86,7 @@ export const EventsSection: React.FC = () => {
         </motion.div>
 
         {/* Interactive Day Filter Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-3 mb-10 sm:mb-12">
+        <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-6 sm:mb-8">
           {[
             { id: 'all', label: 'બધા પ્રસંગો' },
             ...weddingData.days.map((d) => ({
@@ -121,7 +120,7 @@ export const EventsSection: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.3 }}
-            className="space-y-12"
+            className="space-y-8 sm:space-y-10"
           >
             {visibleDays.map((day) => (
               <div key={day.date}>
@@ -147,6 +146,9 @@ export const EventsSection: React.FC = () => {
                     const style = ACCENT_STYLES[session.accent];
                     const isMorning = session.timeOfDay === 'morning';
                     const isMainWedding = session.id === 'hast-melap';
+                    const isThirdTabletOrphan =
+                      session.id === 'garba-sangeet' ||
+                      session.id === 'priti-bhojan';
 
                     return (
                       <motion.article
@@ -155,7 +157,11 @@ export const EventsSection: React.FC = () => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.45, delay: sIdx * 0.06 }}
                         className={`relative rounded-3xl bg-gradient-to-b ${style.surfaceTint} border ${style.border} p-5 sm:p-6 flex flex-col justify-between overflow-hidden ${
-                          isMainWedding ? 'md:col-span-2 lg:col-span-3 lg:max-w-3xl lg:mx-auto lg:w-full' : ''
+                          isMainWedding
+                            ? 'md:col-span-2 lg:col-span-3 lg:max-w-3xl lg:mx-auto lg:w-full'
+                            : isThirdTabletOrphan
+                              ? 'md:col-span-2 md:max-w-md md:mx-auto md:w-full lg:col-span-1 lg:max-w-none'
+                              : ''
                         }`}
                       >
                         <div>
@@ -230,28 +236,17 @@ export const EventsSection: React.FC = () => {
                           </div>
                         </div>
 
-                        {/* Calendar Actions */}
+                        {/* Calendar Action */}
                         <div className="mt-5 pt-2 flex flex-wrap items-center justify-center gap-2.5">
                           <a
                             href={buildGoogleCalendarUrl(day.date, session)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold bg-[#7D1128] text-[#FAF3E3] hover:bg-[#610C1E] transition-colors"
+                            className="inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-xs font-semibold bg-[#7D1128] text-[#FAF3E3] hover:bg-[#610C1E] transition-colors"
                           >
                             <CalendarPlus className="w-3.5 h-3.5 text-[#F3D37A]" />
                             ગૂગલ કૅલેન્ડર
                           </a>
-
-                          <button
-                            type="button"
-                            onClick={() =>
-                              downloadSessionIcs(day.date, session)
-                            }
-                            className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold border border-[#C8963E]/70 text-[#7D1128] bg-[#FFFBF2] hover:bg-[#F3E6CC] transition-colors cursor-pointer"
-                          >
-                            <Download className="w-3.5 h-3.5" />
-                            .ICS સાચવો
-                          </button>
                         </div>
                       </motion.article>
                     );

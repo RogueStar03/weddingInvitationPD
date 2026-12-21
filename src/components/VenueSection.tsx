@@ -32,15 +32,15 @@ export const VenueSection: React.FC = () => {
   return (
     <section
       id="venue"
-      className="relative scroll-mt-20 py-14 sm:py-20 px-4 sm:px-6 bg-gradient-to-b from-[#FAF3E3] via-[#F7ECDA]/70 to-[#FAF3E3]"
+      className="relative scroll-mt-20 py-8 sm:py-11 px-4 sm:px-6 bg-gradient-to-b from-[#FAF3E3] via-[#F7ECDA]/70 to-[#FAF3E3]"
     >
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.7 }}
-          className="text-center mb-8 sm:mb-10"
+          className="text-center mb-5 sm:mb-7"
         >
           <p className="text-xs sm:text-sm tracking-[0.06em] text-[#966B20] font-semibold">
             સ્થળ અને દિશા
@@ -178,17 +178,29 @@ export const VenueSection: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.65 }}
-          className="mt-8 rounded-3xl bg-[#FFFBF2] border border-[#C8963E]/50 p-6 sm:p-7 text-center"
+          className="mt-6 sm:mt-7 rounded-3xl bg-[#FFFBF2] border border-[#C8963E]/50 p-5 sm:p-7 text-center"
         >
           <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#966B20] mb-2">
             <Home className="w-4 h-4" />
             <span>{weddingData.residence.title}</span>
           </div>
-          <p className="font-serif text-lg sm:text-xl font-semibold text-[#7D1128]">
-            {weddingData.residence.names.join(' • ')}
-          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-serif text-base sm:text-lg md:text-xl font-semibold text-[#7D1128]">
+            {weddingData.residence.names.map((name, idx) => (
+              <React.Fragment key={name}>
+                <span>{name}</span>
+                {idx < weddingData.residence.names.length - 1 && (
+                  <span
+                    className="hidden sm:inline text-[#C8963E]"
+                    aria-hidden="true"
+                  >
+                    •
+                  </span>
+                )}
+              </React.Fragment>
+            ))}
+          </div>
           <p className="mt-2 text-sm sm:text-base text-[#462E22] max-w-2xl mx-auto leading-relaxed">
             {weddingData.residence.address}
           </p>

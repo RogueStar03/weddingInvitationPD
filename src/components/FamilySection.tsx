@@ -10,15 +10,15 @@ export const FamilySection: React.FC = () => {
   return (
     <section
       id="families"
-      className="relative scroll-mt-20 py-14 sm:py-20 px-4 sm:px-6 overflow-hidden bg-[#FAF3E3]"
+      className="relative scroll-mt-20 py-8 sm:py-11 px-4 sm:px-6 overflow-hidden bg-[#FAF3E3]"
     >
       <div className="max-w-5xl mx-auto relative">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.7 }}
-          className="text-center mb-10 sm:mb-12"
+          className="text-center mb-6 sm:mb-8"
         >
           <p className="text-xs sm:text-sm tracking-[0.06em] text-[#966B20] font-semibold">
             કન્યા પક્ષ • સ્નેહ અને આશીર્વાદ સાથે
@@ -29,7 +29,7 @@ export const FamilySection: React.FC = () => {
           <JharokhaDivider label="સ્નેહભર્યું નિમંત્રણ" />
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
           {/* Couple Photograph Framed Inside the Ornamental Floral Arch */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -68,29 +68,29 @@ export const FamilySection: React.FC = () => {
                 <p className="text-xs tracking-[0.06em] text-[#966B20] font-semibold">
                   કન્યાના માતા-પિતા
                 </p>
-                <p className="mt-1.5 font-serif text-xl sm:text-2xl font-semibold text-[#7D1128] leading-relaxed">
-                  શ્રી {bride.father}
-                  <span className="block sm:inline sm:mx-2 text-[#9E7843] font-normal">
+                <div className="mt-1.5 font-serif text-lg sm:text-[1.4rem] font-semibold text-[#7D1128] leading-snug space-y-0.5">
+                  <p>શ્રી {bride.father}</p>
+                  <p className="text-sm sm:text-base text-[#9E7843] font-normal">
                     તથા
-                  </span>
-                  અ.સૌ. {bride.mother}
-                </p>
-                <p className="mt-2 text-sm sm:text-base text-[#4E3629] leading-relaxed">
+                  </p>
+                  <p>અ.સૌ. {bride.mother}</p>
+                </div>
+                <p className="mt-2.5 text-sm sm:text-base text-[#4E3629] leading-relaxed">
                   ની લાડકવાયી સુપુત્રીના શુભ લગ્ન પ્રસંગે આપ સૌને ભાવભર્યું નિમંત્રણ છે
                 </p>
               </div>
 
               {/* Couple Lockup */}
-              <div className="my-6 flex items-center justify-center gap-3 sm:gap-4">
-                <span className="h-px w-8 sm:w-12 bg-gradient-to-r from-transparent to-[#C8963E]/65" />
-                <div className="font-serif text-xl sm:text-2xl md:text-3xl font-bold text-[#7D1128]">
+              <div className="my-5 flex items-center justify-center gap-2.5 sm:gap-4">
+                <span className="h-px w-6 sm:w-12 bg-gradient-to-r from-transparent to-[#C8963E]/65 shrink-0" />
+                <div className="font-serif text-lg sm:text-2xl md:text-[1.75rem] font-bold text-[#7D1128] whitespace-nowrap">
                   {bride.displayTitle}
-                  <span className="mx-2 sm:mx-2.5 font-normal text-[#9E7843]">
+                  <span className="mx-1.5 sm:mx-2.5 font-normal text-[#9E7843]">
                     &amp;
                   </span>
                   {groom.displayTitle}
                 </div>
-                <span className="h-px w-8 sm:w-12 bg-gradient-to-l from-transparent to-[#C8963E]/65" />
+                <span className="h-px w-6 sm:w-12 bg-gradient-to-l from-transparent to-[#C8963E]/65 shrink-0" />
               </div>
 
               {/* Groom's Family */}
@@ -98,13 +98,13 @@ export const FamilySection: React.FC = () => {
                 <p className="text-xs tracking-[0.06em] text-[#966B20] font-semibold">
                   વરરાજાના માતા-પિતા ({groom.city})
                 </p>
-                <p className="mt-1.5 font-serif text-xl sm:text-2xl font-semibold text-[#7D1128] leading-relaxed">
-                  શ્રી {groom.father}
-                  <span className="block sm:inline sm:mx-2 text-[#9E7843] font-normal">
+                <div className="mt-1.5 font-serif text-lg sm:text-[1.4rem] font-semibold text-[#7D1128] leading-snug space-y-0.5">
+                  <p>શ્રી {groom.father}</p>
+                  <p className="text-sm sm:text-base text-[#9E7843] font-normal">
                     તથા
-                  </span>
-                  અ.સૌ. {groom.mother}
-                </p>
+                  </p>
+                  <p>અ.સૌ. {groom.mother}</p>
+                </div>
               </div>
             </div>
           </motion.div>

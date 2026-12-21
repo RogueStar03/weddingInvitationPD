@@ -24,24 +24,26 @@ export const FamilyDetailsSection: React.FC = () => {
   return (
     <section
       id="family-directory"
-      className="relative scroll-mt-20 py-14 sm:py-20 px-4 sm:px-6 bg-gradient-to-b from-[#FAF3E3] via-[#F7ECDA]/65 to-[#FAF3E3] overflow-hidden"
+      className="relative scroll-mt-20 py-8 sm:py-11 px-4 sm:px-6 bg-gradient-to-b from-[#FAF3E3] via-[#F7ECDA]/65 to-[#FAF3E3] overflow-hidden"
     >
-      <div className="max-w-5xl mx-auto space-y-10 sm:space-y-12">
+      <div className="max-w-5xl mx-auto space-y-6 sm:space-y-8">
         {/* હરખના હૈયે આવકારતા મોસાળ */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.65 }}
-          className="rounded-3xl bg-[#FFFBF2] border border-[#C8963E]/50 p-6 sm:p-9 text-center"
+          className="rounded-3xl bg-[#FFFBF2] border border-[#C8963E]/50 p-6 sm:p-8 text-center"
         >
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#7D1128]">
-            {mosaal.title}
+          <h2 className="font-serif text-xl sm:text-3xl font-bold text-[#7D1128]">
+            ॥ હરખના હૈયે આવકારતા{' '}
+            <span className="whitespace-nowrap">મોસાળ ॥</span>
           </h2>
-          <JharokhaDivider className="my-4" />
-          <p className="font-serif text-sm sm:text-base text-[#5C3A28] max-w-2xl mx-auto leading-relaxed mb-6">
-            {mosaal.verse}
-          </p>
+          <JharokhaDivider className="my-3.5" />
+          <div className="font-serif text-sm sm:text-base text-[#5C3A28] max-w-3xl mx-auto leading-relaxed mb-5 space-y-0.5">
+            <p>ચિ. પ્રિયાંશીના મામેરાની રૂડી છાબો લઈને, આનંદની સીમા પાર કરી બહેનના આંગણે</p>
+            <p>અવસર આવ્યો છે અનેરો, ચાલો રૂડા મામેરા શોભાવીએ.</p>
+          </div>
           <NamePairGrid pairs={mosaal.pairs} />
         </motion.div>
 
@@ -49,20 +51,23 @@ export const FamilyDetailsSection: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.65 }}
-          className="rounded-3xl bg-gradient-to-b from-[#FDF5E2] to-[#FFFBF2] border border-[#D99B38]/45 p-6 sm:p-9 text-center"
+          className="rounded-3xl bg-gradient-to-b from-[#FDF5E2] to-[#FFFBF2] border border-[#D99B38]/45 p-6 sm:p-8 text-center"
         >
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#7D1128]">
+          <h2 className="font-serif text-xl sm:text-3xl font-bold text-[#7D1128]">
             {mithoTahuko.title}
           </h2>
-          <JharokhaDivider className="my-4" />
-          <div className="max-w-2xl mx-auto space-y-5">
-            <p className="font-serif text-base sm:text-lg text-[#3B241C] leading-relaxed">
-              {mithoTahuko.abhishek}
+          <JharokhaDivider className="my-3.5" />
+          <div className="max-w-2xl mx-auto space-y-4">
+            <p className="font-serif text-[15px] sm:text-lg text-[#3B241C] leading-relaxed">
+              પાંપણની જાજમ પાથરી પ્રતિક્ષા કરીશું આપના આગમનની, પારકી થઈ રહી છે, પોતાની આંખડી ભીની થઈ સહુની -&quot;દીદી&quot; જાય છે મુકીને મમતા પિયરની,{' '}
+              <span className="whitespace-nowrap font-semibold text-[#7D1128]">
+                - અભિષેક...
+              </span>
             </p>
             <div className="h-px w-24 mx-auto bg-[#C8963E]/45" />
-            <p className="font-serif text-base sm:text-lg text-[#4E3629] leading-relaxed">
+            <p className="font-serif text-[15px] sm:text-lg text-[#4E3629] leading-relaxed">
               {mithoTahuko.kids}
             </p>
           </div>

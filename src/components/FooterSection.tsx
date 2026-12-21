@@ -8,7 +8,7 @@ export const FooterSection: React.FC = () => {
   const { bride, groom } = weddingData.couple;
 
   return (
-    <footer className="relative bg-gradient-to-b from-[#6C0F23] to-[#480715] text-[#FAF3E3] pt-10 pb-14 px-4 sm:px-6 overflow-hidden border-t border-[#C8963E]/55">
+    <footer className="relative bg-gradient-to-b from-[#6C0F23] to-[#480715] text-[#FAF3E3] pt-7 pb-10 px-4 sm:px-6 overflow-hidden border-t border-[#C8963E]/55">
       <div className="relative z-10 max-w-4xl mx-auto text-center">
         {/* Supplied Lotus Garland Ornament */}
         <WatercolorPicture
@@ -18,7 +18,7 @@ export const FooterSection: React.FC = () => {
           width={1942}
           height={295}
           decorative
-          className="w-full max-w-xl mx-auto mb-6 opacity-85"
+          className="w-full max-w-xl mx-auto mb-3 opacity-85"
         />
 
         <div className="flex items-center justify-center gap-4 mb-2">

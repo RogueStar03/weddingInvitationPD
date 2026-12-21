@@ -112,10 +112,10 @@ export const JharokhaDivider: React.FC<{
   label?: string;
   className?: string;
 }> = ({ label, className = '' }) => (
-  <div className={`flex items-center justify-center gap-4 my-6 ${className}`}>
+  <div className={`flex items-center justify-center gap-3.5 sm:gap-4 my-3.5 sm:my-4 ${className}`}>
     <div className="h-px flex-1 max-w-[140px] bg-gradient-to-r from-transparent via-[#C8963E]/60 to-[#C8963E]" />
     <div className="flex items-center gap-2.5 text-[#966B20]">
-      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <svg className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path
           d="M12 2L14.8 8.2L21 11L14.8 13.8L12 20L9.2 13.8L3 11L9.2 8.2L12 2Z"
           fill="#C8963E"
@@ -125,19 +125,21 @@ export const JharokhaDivider: React.FC<{
         />
       </svg>
       {label && (
-        <span className="font-serif tracking-[0.04em] text-sm sm:text-base font-medium text-[#7D1128]">
-          {label}
-        </span>
+        <>
+          <span className="font-serif tracking-[0.04em] text-sm sm:text-base font-medium text-[#7D1128]">
+            {label}
+          </span>
+          <svg className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M12 2L14.8 8.2L21 11L14.8 13.8L12 20L9.2 13.8L3 11L9.2 8.2L12 2Z"
+              fill="#C8963E"
+              fillOpacity="0.28"
+              stroke="#C8963E"
+              strokeWidth="1.2"
+            />
+          </svg>
+        </>
       )}
-      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path
-          d="M12 2L14.8 8.2L21 11L14.8 13.8L12 20L9.2 13.8L3 11L9.2 8.2L12 2Z"
-          fill="#C8963E"
-          fillOpacity="0.28"
-          stroke="#C8963E"
-          strokeWidth="1.2"
-        />
-      </svg>
     </div>
     <div className="h-px flex-1 max-w-[140px] bg-gradient-to-l from-transparent via-[#C8963E]/60 to-[#C8963E]" />
   </div>
