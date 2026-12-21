@@ -18,8 +18,16 @@ export function App() {
   const [burstKey, setBurstKey] = useState(0);
   const autoStartedRef = useRef(false);
 
-  // Start background music on the guest's first tap/click/key press anywhere on the page
+  // Preload custom audio and start it on the guest's first valid tap/click/key gesture
   useEffect(() => {
+    royalAudio.preload();
+
+    const cleanup = () => {
+      window.removeEventListener('click', startOnFirstGesture, true);
+      window.removeEventListener('touchend', startOnFirstGesture, true);
+      window.removeEventListener('keydown', startOnFirstGesture, true);
+    };
+
     const startOnFirstGesture = (e: Event) => {
       if (autoStartedRef.current) return;
       const target = e.target as HTMLElement | null;
@@ -29,18 +37,17 @@ export function App() {
         cleanup();
         return;
       }
-      autoStartedRef.current = true;
-      const started = royalAudio.start();
-      setMusicPlaying(started);
-      cleanup();
+      royalAudio.start((playing) => {
+        setMusicPlaying(playing);
+        if (playing) {
+          autoStartedRef.current = true;
+          cleanup();
+        }
+      });
     };
 
-    const cleanup = () => {
-      window.removeEventListener('pointerdown', startOnFirstGesture, true);
-      window.removeEventListener('keydown', startOnFirstGesture, true);
-    };
-
-    window.addEventListener('pointerdown', startOnFirstGesture, true);
+    window.addEventListener('click', startOnFirstGesture, true);
+    window.addEventListener('touchend', startOnFirstGesture, true);
     window.addEventListener('keydown', startOnFirstGesture, true);
 
     return cleanup;
@@ -48,8 +55,13 @@ export function App() {
 
   const handleToggleMusic = () => {
     autoStartedRef.current = true;
-    const nowPlaying = royalAudio.toggle();
-    setMusicPlaying(nowPlaying);
+    if (royalAudio.getPlaying()) {
+      royalAudio.stop();
+      setMusicPlaying(false);
+    } else {
+      royalAudio.start((playing) => setMusicPlaying(playing));
+      setMusicPlaying(true);
+    }
   };
 
   return (

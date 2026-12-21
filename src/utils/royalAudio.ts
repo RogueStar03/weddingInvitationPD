@@ -89,38 +89,71 @@ class RoyalAudioEngine {
     }
   }
 
-  private async tryCustomMp3(): Promise<boolean> {
+  private ensureCustomAudio(): HTMLAudioElement | null {
     const songPath = weddingData.media.songPath;
-    if (!songPath) return false;
-    try {
-      if (!this.customAudio) {
-        this.customAudio = new Audio(songPath);
-        this.customAudio.loop = true;
-      }
+    if (!songPath) return null;
+    if (!this.customAudio) {
+      this.customAudio = new Audio(songPath);
+      this.customAudio.loop = true;
+      this.customAudio.preload = 'auto';
       this.customAudio.volume = 0.48;
-      await this.customAudio.play();
-      this.usingCustomTrack = true;
-      return true;
-    } catch {
-      return false;
+    }
+    return this.customAudio;
+  }
+
+  public preload(): void {
+    const audio = this.ensureCustomAudio();
+    if (audio && audio.readyState === 0) {
+      try {
+        audio.load();
+      } catch {
+        // ignore preload failures on restricted browsers
+      }
     }
   }
 
-  public start(): boolean {
+  private async tryCustomMp3(): Promise<'playing' | 'blocked' | 'error'> {
+    const audio = this.ensureCustomAudio();
+    if (!audio) return 'error';
+    try {
+      audio.volume = 0.48;
+      await audio.play();
+      this.usingCustomTrack = true;
+      return 'playing';
+    } catch (err) {
+      const name = err instanceof DOMException ? err.name : '';
+      // Do not fall back to the synth when the browser simply blocked autoplay on a non-activating event
+      if (name === 'NotAllowedError' || name === 'AbortError') {
+        return 'blocked';
+      }
+      return 'error';
+    }
+  }
+
+  public start(onStateChange?: (playing: boolean) => void): boolean {
     if (this.isPlaying) return true;
     this.isPlaying = true;
 
-    // Prefer configured custom audio track; fall back to built-in melody only if it fails to play
+    // Prefer configured custom audio track; only fall back to built-in melody on real media errors
     if (weddingData.media.songPath) {
-      void this.tryCustomMp3().then((ok) => {
-        if (!ok && this.isPlaying && !this.usingCustomTrack) {
-          this.startSynth();
+      void this.tryCustomMp3().then((result) => {
+        if (!this.isPlaying) return;
+        if (result === 'playing') {
+          onStateChange?.(true);
+        } else if (result === 'blocked') {
+          this.isPlaying = false;
+          onStateChange?.(false);
+        } else {
+          const started = this.startSynth();
+          onStateChange?.(started);
         }
       });
       return true;
     }
 
-    return this.startSynth();
+    const started = this.startSynth();
+    onStateChange?.(started);
+    return started;
   }
 
   private startSynth(): boolean {
